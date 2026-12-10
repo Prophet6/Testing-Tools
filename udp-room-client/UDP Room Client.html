@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDP Room Client</title>
+<style>
+  :root {
+    --ink: #14202b;
+    --muted: #4d6170;
+    --line: #c9d7e2;
+    --paper: #e8f0f5;
+    --card: #f7fbfd;
+    --blue: #1a4f73;
+    --blue-soft: #d5e6f2;
+    --header: #10202c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.55 "Segoe UI", Calibri, sans-serif;
+  }
+  header.banner {
+    background: var(--header);
+    color: #e7f2f8;
+    padding: 2.4rem 1.5rem 2rem;
+  }
+  header.banner .wrap, main, footer { max-width: 46rem; margin: 0 auto; }
+  h1 {
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-weight: normal;
+    font-size: 2.3rem;
+    line-height: 1.15;
+    margin: 0 0 0.7rem;
+  }
+  header.banner p { margin: 0; max-width: 38rem; color: #d5e4ee; }
+  main { padding: 1.5rem 1.5rem 2.2rem; }
+  h2 {
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-weight: normal;
+    font-size: 1.55rem;
+    margin: 1.8rem 0 0.4rem;
+  }
+  p { margin: 0.45rem 0; }
+  .sig { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.92em; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    margin: 0.7rem 0 1rem;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: var(--blue-soft);
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  footer { padding: 0 1.5rem 2rem; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="wrap">
+    <h1>UDP Room Client</h1>
+    <p>Use this window to send power, presets, a fire alarm, or a census poll to a room, and to read what comes back.</p>
+  </div>
+</header>
+<main>
+  <h2>The screen</h2>
+  <p>The controls are above the dashed line. The list under the line is what you sent and what came back. A blank line separates each result.</p>
+  <p>While you are typing, the Typing line shows each character. After a send, that line shows the address and the packet.</p>
+
+  <h2>Move and send</h2>
+  <p>The arrow keys move. Up and down change lines. Left and right change the item on that line. When you leave a line, it remembers the item you had selected.</p>
+  <p>Enter sends Power, Preset, Fire, or Census. Enter on Target, MAC, or Raw clears the field so you can type a new value. Enter again keeps it. Esc cancels. Pressing Enter on a blank field keeps the old value.</p>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>1 through 6</td><td>Sends that preset. The top row and the number pad both work.</td></tr>
+      <tr><td>Numpad +</td><td>Power on.</td></tr>
+      <tr><td>Numpad −</td><td>Power off.</td></tr>
+      <tr><td>A</td><td>Fire alarm.</td></tr>
+      <tr><td>N</td><td>Fire alarm normal.</td></tr>
+      <tr><td>P</td><td>Asks which rooms are present.</td></tr>
+      <tr><td>F1</td><td>Shows the short help. Enter on that page opens this page.</td></tr>
+      <tr><td>Q</td><td>Quits.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Where it sends</h2>
+  <p><span class="sig">Target</span> is the room's address. <span class="sig">255.255.255.255</span> sends to every room on the network. Type a room's address to send only there.</p>
+  <p><span class="sig">MAC</span> is the address written inside the packet. The starting value is <span class="sig">AA:BB:CC:DD:EE:10</span>. You can type 12 hex digits, or 17 characters with colons or dashes.</p>
+
+  <h2>What you should see</h2>
+  <table>
+    <thead><tr><th>You send</th><th>The room does this</th></tr></thead>
+    <tbody>
+      <tr><td>Power on</td><td>System_Power_On pulses for a moment.</td></tr>
+      <tr><td>Power off</td><td>System_Power_Off pulses for a moment.</td></tr>
+      <tr><td>Preset 1 through 6</td><td>That System_Preset pulses for a moment.</td></tr>
+      <tr><td>Alarm</td><td>Fire_Alarm_Active turns on. The audio command is DEVICE stopAudio.</td></tr>
+      <tr><td>Normal</td><td>Fire_Alarm_Normal turns on. The audio command is DEVICE startAudio.</td></tr>
+      <tr><td>Census poll</td><td>The room answers with its MAC, its room name, and its host name.</td></tr>
+    </tbody>
+  </table>
+  <p>Power and presets use port 50003. Fire alarm uses port 50002. The census poll uses port 50001. The log names the port and shows the packet.</p>
+
+  <h2>Raw</h2>
+  <p>Raw sends exactly the text you type, and nothing more. Left and right on that line choose the port. <span class="sig">(empty)</span> means you have not typed a packet yet. Nothing is sent until you type one and press Enter.</p>
+</main>
+<footer>
+  <p>Press F1 in the program for the short page. Enter on that page opens this one.</p>
+</footer>
+</body>
+</html>

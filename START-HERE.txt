@@ -65,6 +65,28 @@ UDP Census (one RMC4 is enough)
      peers 2 adds a second fake processor on the next poll.
   5. Answer-only: Census_Enable high, Census_Discover low. Type poll here.
 
+IV-CAM PTZ Controller  — this PC controls the camera
+  1. Double-click iv-cam\build.bat
+  2. Run iv-cam\IV-CAM PTZ Controller.exe
+  3. Type the camera IP on the top line and press Enter.
+     Arrows pan and tilt. Num + and Num - zoom. H home.
+     0-9 recall a preset. S then a number stores it.
+     [ ] pan speed, comma and period tilt, semicolon and quote zoom.
+     W wake. P privacy. Space stop. Q quit. F1 help, Esc returns.
+     VISCA is TCP 5500. A cycles the VISCA address.
+
+UDP Room Client  — one exe, runs from a USB drive
+  1. Double-click udp-room-client\build.bat
+  2. Copy UDP Room Client.exe and UDP Room Client.html to the USB drive
+     F1 shows the short help. Enter on that page opens the HTML file.
+  3. Run that exe on the bench PC. The first time a port is closed by
+     the firewall, accept the UAC prompt. Later runs on that PC do not ask.
+  4. Hold Enable on UDP Room Client v1.0.
+     Leave start-udp.bat and start-udp-census.bat closed (both use 50001).
+  Arrows move. Enter sends or edits. 1-6 send a preset.
+  Num+ power on, Num- power off, A alarm, N normal, P poll, F1 help, Q quit.
+  Default target 255.255.255.255. Default MAC AA:BB:CC:DD:EE:10.
+
 Other
   rotate-host-key.bat     new SSH fingerprint (Accept_New_Key test)
 

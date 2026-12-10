@@ -17,6 +17,8 @@ This project is not affiliated with Crestron Electronics.
 | `start-udp.bat` | This PC **listens and sends** UDP (port **50001**) | Built-in **UDP/IP Communications** or **UDP Broadcast and Receive** |
 | `start-udp-census.bat` | This PC **answers and sends** census polls (port **50001**) | [UDP Census v1.0](https://github.com/Prophet6/Crestron-Modules/tree/main/udp-broadcast-receive) |
 | `start-remote-file-sync.bat` | This PC **listens** (HTTP **8080**, HTTPS **8443**, FTP **2121**) | [Remote File Sync v1.0](https://github.com/Prophet6/Crestron-Modules/tree/main/remote-file-sync) |
+| `udp-room-client\UDP Room Client.exe` | This PC **listens and sends** UDP **50001**, **50002**, **50003** | UDP Room Client v1.0 |
+| `iv-cam\IV-CAM PTZ Controller.exe` | This PC **dials the camera** (raw VISCA, TCP **5500**) | [IV-CAM PTZ v1.0](https://github.com/Prophet6/Crestron-Modules/tree/main/iv-cam-ptz) |
 
 `mock.py` is the SSH / raw-TCP / UDP program. Type a line and press Enter to send; incoming bytes print as `[RX]`.
 
@@ -147,6 +149,29 @@ This PC **listens**. The processor **connects out**. One folder is served over H
 | Overwrite | `present.json` | Console shows PUT or STOR. `reset` on this PC restores the original file. |
 
 `present.json` is a small File Reader JSON file. `reset` on the console restores it and deletes `missing.json`. `list` prints names and sizes. An Overwrite of `missing.json` creates that file until `reset`.
+
+## UDP Room Client
+
+One file, `udp-room-client\UDP Room Client.exe`. The repo holds the source only, so build the exe first (step 1). Copy it to a USB drive and run it on the bench PC. That PC does not need Python.
+
+1. Double-click `udp-room-client\build.bat`. It compiles with the .NET Framework `csc` that ships with Windows.
+2. Copy `UDP Room Client.exe` and `UDP Room Client.html` to the USB drive. The stick does not need the source. Press **F1** for the short help. Enter on that page opens the HTML help in the browser.
+3. Run the exe. The first time inbound UDP **50001**, **50002**, or **50003** is not already allowed, Windows shows one UAC prompt and the program adds only the missing rules. A later run on that PC does not prompt.
+4. Hold **Enable** high on UDP Room Client v1.0. Leave `start-udp.bat` and `start-udp-census.bat` closed. Both listen on **50001**.
+
+Arrows move the highlight. Enter sends the highlighted power, preset, fire, or census command. Enter on Target, MAC, or Raw clears that field and shows each character on the Typing line. Enter again keeps it. The number row and the number pad send presets 1 through 6. Numpad `+` and `-` send power on and power off. `A`, `N`, and `P` send alarm, normal, and the census poll. `F1` shows the short help. Enter on that page opens the HTML help. `Q` quits.
+
+Each send is followed by the Debugger result from `UDP Room Client v1.0.html`. Received datagrams print as `RX`. The default target is `255.255.255.255`. The default MAC is `AA:BB:CC:DD:EE:10`. The program writes nothing back to the USB.
+
+## IV-CAM PTZ Controller
+
+`iv-cam\IV-CAM PTZ Controller.exe` (built from `IvCam.cs` with `build.bat`; the exe is not in the repo) moves a 1 Beyond camera with the same raw VISCA packets as IV-CAM PTZ v1.0. TCP port 5500. No VISCA-over-IP header.
+
+1. Double-click `iv-cam\build.bat`, or run `IV-CAM PTZ Controller.exe`.
+2. The camera IP is the top line. Type it and press Enter. A blank line disconnects. Esc cancels. `IV-CAM PTZ Controller.exe 192.168.1.50` fills that line.
+3. Hold the arrows to pan and tilt. Release sends stop. Numpad `+` and `-` zoom. `H` is home. `0` through `9` recall that preset. `S` then a number stores it. `[` `]` change pan speed, `,` `.` tilt speed, `;` `'` zoom speed. `W` wakes. `P` is privacy. Space stops. `Q` quits. `F1` opens help in the window. Esc returns. The window opens at 46 by 17.
+
+Camera Manager stays the TCP server on port 5500, OSD protocol VISCA. Address `A` cycles 1 through 7. The camera ignores VISCA while it is in privacy, so a held move waits until the camera is awake.
 
 ## Command line
 

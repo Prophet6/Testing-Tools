@@ -7,3 +7,4 @@ remote-file-sync/files/
 remote-file-sync/bench.log
 .DS_Store
 Thumbs.db
+*.exe
